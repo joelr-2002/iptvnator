@@ -298,6 +298,76 @@ declare global {
         require: NodeRequire;
     }
 
+    // Tauri API interface
+    interface TauriApi {
+        getAppVersion: () => Promise<string>;
+        getPlatform: () => Promise<string>;
+        
+        // Database operations
+        dbCreatePlaylist: (playlist: any) => Promise<any>;
+        dbGetPlaylist: (playlistId: string) => Promise<any>;
+        dbUpdatePlaylist: (playlistId: string, updates: any) => Promise<{ success: boolean }>;
+        dbDeletePlaylist: (playlistId: string) => Promise<{ success: boolean }>;
+        dbSaveCategories: (playlistId: string, categories: any[]) => Promise<{ success: boolean }>;
+        dbGetCategories: (playlistId: string, type: string) => Promise<any[]>;
+        dbSaveContent: (playlistId: string, streams: any[]) => Promise<{ success: boolean; count: number }>;
+        dbGetContent: (playlistId: string, type: string) => Promise<any[]>;
+        dbAddFavorite: (contentId: number, playlistId: string) => Promise<{ success: boolean }>;
+        dbRemoveFavorite: (contentId: number, playlistId: string) => Promise<{ success: boolean }>;
+        dbIsFavorite: (contentId: number, playlistId: string) => Promise<boolean>;
+        dbGetFavorites: (playlistId: string) => Promise<any[]>;
+        dbAddRecentItem: (contentId: number, playlistId: string) => Promise<{ success: boolean }>;
+        dbGetRecentItems: (playlistId: string) => Promise<any[]>;
+        dbClearPlaylistRecentItems: (playlistId: string) => Promise<{ success: boolean }>;
+        dbSavePlaybackPosition: (playlistId: string, data: any) => Promise<{ success: boolean }>;
+        dbGetPlaybackPosition: (playlistId: string, contentXtreamId: number, contentType: 'vod' | 'episode') => Promise<any | null>;
+        dbDownloadsStart: (data: any) => Promise<{ success: boolean; id?: number; error?: string }>;
+        dbDownloadsGetList: (playlistId?: string) => Promise<DownloadItem[]>;
+        
+        // File operations
+        saveFileDialog: (defaultPath: string, filters?: { name: string; extensions: string[] }[]) => Promise<string | null>;
+        writeFile: (filePath: string, content: string) => Promise<{ success: boolean }>;
+        selectFolderDialog: () => Promise<string | null>;
+        
+        // Network operations
+        setUserAgent: (userAgent: string, referer?: string) => Promise<void>;
+        
+        // Player operations
+        openInMpv: (url: string, title: string, userAgent: string, referer?: string, origin?: string, contentInfo?: any, startTime?: number) => Promise<void>;
+        openInVlc: (url: string, title: string, userAgent: string, referer?: string, origin?: string, contentInfo?: any, startTime?: number) => Promise<void>;
+        
+        // EPG operations
+        fetchEpg: (urls: string[]) => Promise<{ success: boolean; message?: string }>;
+        getChannelPrograms: (channelId: string) => Promise<any>;
+        getEpgChannels: () => Promise<any>;
+        getEpgChannelsByRange: (skip: number, limit: number) => Promise<any>;
+        forceFetchEpg: (url: string) => Promise<{ success: boolean; message?: string }>;
+        clearEpgData: () => Promise<{ success: boolean }>;
+        searchEpgPrograms: (searchTerm: string, limit?: number) => Promise<any[]>;
+        checkEpgFreshness: (urls: string[], maxAgeHours?: number) => Promise<{ staleUrls: string[]; freshUrls: string[] }>;
+        
+        // Settings operations
+        updateSettings: (settings: any) => Promise<void>;
+        getAiSettings: () => Promise<{ aiProvider: string; aiModelName: string; aiApiKey: string }>;
+        setMpvPlayerPath: (mpvPlayerPath: string) => Promise<void>;
+        setVlcPlayerPath: (vlcPlayerPath: string) => Promise<void>;
+        
+        // Xtream operations
+        xtreamRequest: (payload: { url: string; params: Record<string, string> }) => Promise<{ payload: any; action: string }>;
+        
+        // Stalker operations
+        stalkerRequest: (payload: { url: string; macAddress: string; params: Record<string, string>; token?: string }) => Promise<any>;
+        
+        // Playlist operations
+        fetchPlaylistByUrl: (url: string, title?: string) => Promise<any>;
+        updatePlaylistFromFilePath: (filePath: string, title: string) => Promise<any>;
+        openPlaylistFromFile: () => Promise<any>;
+        autoUpdatePlaylists: (playlists: any[]) => Promise<any[]>;
+        
+        // System operations
+        getLocalIpAddresses: () => Promise<string[]>;
+    }
+
     /** Download item from the database */
     interface DownloadItem {
         id: number;
@@ -318,6 +388,10 @@ declare global {
         errorMessage?: string;
         createdAt?: string;
         updatedAt?: string;
+    }
+    
+    interface Window {
+        tauri: TauriApi;
     }
 }
 

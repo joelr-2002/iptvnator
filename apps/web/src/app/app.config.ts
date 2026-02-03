@@ -26,6 +26,7 @@ import { AppConfig } from '../environments/environment';
 import { routes } from './app.routes';
 import { ElectronService } from './services/electron.service';
 import { PwaService } from './services/pwa.service';
+import { TauriService } from './services/tauri.service';
 import { provideXtreamDataSource } from './xtream-tauri/data-sources';
 
 // AoT requires an exported function for factories
@@ -37,6 +38,9 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
  * Conditionally provides the necessary service based on the current environment
  */
 export function DataFactory() {
+    if (window.tauri) {
+        return new TauriService();
+    }
     if (window.electron) {
         return new ElectronService();
     }
