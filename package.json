@@ -24,13 +24,19 @@
         "build:frontend": "nx build web",
         "build:frontend:pwa": "nx build web --configuration=pwa",
         "build:backend": "nx build electron-backend --configuration=production",
+        "build:tauri": "nx build web && npm run tauri:build",
         "serve:frontend": "nx serve web --no-tui",
         "serve:frontend:pwa": "nx serve web --configuration=pwa --no-tui",
         "serve:backend": "nx serve electron-backend",
+        "serve:tauri": "nx serve web --no-tui",
         "test:frontend": "nx test web",
         "test:backend": "nx test electron-backend",
         "package:app": "nx run electron-backend:make --prepackageOnly",
-        "make:app": "nx run electron-backend:make"
+        "make:app": "nx run electron-backend:make",
+        "tauri:init": "cd src-tauri && cargo generate-lockfile && cd ..",
+        "tauri:dev": "npm run serve:tauri",
+        "tauri:build": "cd src-tauri && cargo tauri build",
+        "tauri:package": "cd src-tauri && cargo tauri bundle"
     },
     "private": true,
     "dependencies": {
@@ -123,6 +129,7 @@
         "@swc-node/register": "~1.9.1",
         "@swc/core": "~1.5.7",
         "@swc/helpers": "~0.5.11",
+        "@tauri-apps/cli": "2.10.0",
         "@types/better-sqlite3": "^7.6.12",
         "@types/jest": "^30.0.0",
         "@types/lodash": "4.17.20",

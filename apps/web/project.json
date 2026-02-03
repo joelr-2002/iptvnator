@@ -76,6 +76,31 @@
                         }
                     ]
                 },
+                "tauri": {
+                    "baseHref": "./",
+                    "budgets": [
+                        {
+                            "type": "initial",
+                            "maximumWarning": "500kb",
+                            "maximumError": "5mb"
+                        },
+                        {
+                            "type": "anyComponentStyle",
+                            "maximumWarning": "10kb",
+                            "maximumError": "15kb"
+                        }
+                    ],
+                    "outputHashing": "all",
+                    "optimization": true,
+                    "extractLicenses": true,
+                    "sourceMap": false,
+                    "fileReplacements": [
+                        {
+                            "replace": "apps/web/src/environments/environment.ts",
+                            "with": "apps/web/src/environments/environment.tauri.ts"
+                        }
+                    ]
+                },
                 "development": {
                     "optimization": false,
                     "extractLicenses": false,
@@ -101,6 +126,11 @@
             "defaultConfiguration": "development",
             "options": {
                 "proxyConfig": "apps/web/proxy.conf.json"
+            },
+            "configurations": {
+                "tauri": {
+                    "buildTarget": "web:build:tauri"
+                }
             }
         },
         "extract-i18n": {
